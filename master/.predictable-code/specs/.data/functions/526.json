@@ -1,0 +1,1 @@
+[{"calleePage":[],"callees":0,"callerPage":[{"callees":1,"callers":0,"danglingCalls":0,"fqn":"Code.«rn-cli».config.config","isEntryPoint":true,"module":"","reachable":true}],"callers":1,"danglingCalls":0,"fqn":"Code.«rn-cli».config.getRoots","isEntryPoint":false,"isolated":false,"module":"","reachable":true}]

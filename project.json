@@ -1,0 +1,17 @@
+{"sourceExtensions": ["js"],
+ "sandbox": null,
+ "runtime": null,
+ "name": "ReactVRExample",
+ "mode": "yolo",
+ "maxRegenerateIterations": null,
+ "maxReconcileIterations": 3,
+ "guidelines": [],
+ "excludePaths": ["__tests__"],
+ "docPaths": null,
+ "docExtensions": null,
+ "defaultSpecsDir": null,
+ "codePaths": ["."],
+ "aiProvider":
+ {"model": "claude-sonnet-5",
+  "fastModel": "claude-haiku-4-5",
+  "engine": "claudeCode"}}
