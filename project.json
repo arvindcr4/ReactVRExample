@@ -19,8 +19,8 @@
     "."
   ],
   "aiProvider": {
-    "engine": "codexCli",
-    "model": "gpt-6.1-sol",
-    "fastModel": "gpt-6-luna"
+    "engine": "claudeCode",
+    "model": "claude-sonnet-5",
+    "fastModel": "claude-haiku-4-5"
   }
 }
