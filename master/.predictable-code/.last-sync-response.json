@@ -1,9 +1,25 @@
 {"runId": "2767-116595",
  "response":
- {"inferSpecs":
-  {"suggestion":
-   "Inference produced no specs. Try `predictable specs infer` with adjusted code paths.",
-   "languages": ["js"],
-   "fileCount": 3,
-   "codePaths": ["."]}},
+ {"mechanical":
+  {"specsChecked": 3,
+   "requirementsViolated": 0,
+   "requirementsVerified": 0,
+   "requirementsInferred": 0,
+   "requirementCensus":
+   {"witnessUnexercised": 0,
+    "witnessHeld": 0,
+    "violated": 0,
+    "verified": 0,
+    "untested": 0,
+    "tested": 0,
+    "statedFailure": 0,
+    "requirements": 0,
+    "observed": 0,
+    "notDecided": 0,
+    "modules": 3,
+    "documented": 0,
+    "agentVerified": 0},
+   "functionsWithIssues": 0,
+   "findingsTotal": 0,
+   "findingClaims": {"undecided": 0, "defect": 0, "byDesign": 0, "advice": 0}}},
  "inputsDigest": "7388242799458502757:prove="}

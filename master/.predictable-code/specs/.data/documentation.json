@@ -1,0 +1,20 @@
+{"withoutAreas": [],
+ "version": 1,
+ "undescribed":
+ [{"specId": "SPEC-001",
+   "name": "index.vr.js",
+   "key": "specs/index.vr.js.spec.md"},
+  {"specId": "SPEC-002",
+   "name": "rn-cli.config.js",
+   "key": "specs/rn-cli.config.js.spec.md"},
+  {"specId": "SPEC-003",
+   "name": "vr/client.js",
+   "key": "specs/vr/client.js.spec.md"}],
+ "newlyUndescribed":
+ ["specs/index.vr.js.spec.md",
+  "specs/rn-cli.config.js.spec.md",
+  "specs/vr/client.js.spec.md"],
+ "lastSyncUndescribed":
+ ["specs/index.vr.js.spec.md",
+  "specs/rn-cli.config.js.spec.md",
+  "specs/vr/client.js.spec.md"]}
