@@ -35,7 +35,7 @@
 # The stamp below is how the Control Center knows whether this repository is running a
 # current copy. It is compared as a NUMBER, never as a diff, so your own edits to this
 # file — a bigger `runner:`, a different `heap_mb` — are yours and are left alone.
-# predictable-workflow-version: 113
+# predictable-workflow-version: 115
 name: Predictable Code
 # EACH RUN NAMES ITS TARGET (v94, #2917), so the Control Center finds the run a dispatch started
 # among several started together — a crew's agents dispatch side by side (`RUN_TITLE_PREFIX`).
@@ -4150,6 +4150,10 @@ jobs:
               # WHICH DEFECTS ITS CHANGE CLOSES (#2664): the keys `fix-check` verified gone in the
               # session before this proposal, which the Control Center records as closed defects.
               FIXES=$(jq -c "[.proposals[$i].fixes // [] | .[] | strings]" "$AGENT_FILE")
+              # THE PROOF IT WAS PROPOSED ON and the hunt candidate it is for (v114, #3822, #3824):
+              # held by the driver, which ran the test red-green-red before it let the proposal open.
+              PC_PROVES=$(jq -c ".proposals[$i].proves // null" "$AGENT_FILE")
+              PC_HUNT_CANDIDATE=$(jq -c ".proposals[$i].huntCandidate // null" "$AGENT_FILE")
               : > "${RUNNER_TEMP}/pc-agent-one.ndjson"
               jq -c --arg branch "$BRANCH" --arg repo "$PC_REPO" \
                 'select(.branch == $branch and (.repo // "") == $repo)' "$PC_OPENED_NOW" \
@@ -4194,7 +4198,9 @@ jobs:
                   fi
                 fi
               fi
-              jq -c --argjson fixes "$FIXES" '. + {fixes: $fixes}' "${RUNNER_TEMP}/pc-agent-one.ndjson" \
+              jq -c --argjson fixes "$FIXES" --argjson proves "$PC_PROVES" --argjson candidate "$PC_HUNT_CANDIDATE" \
+                '. + {fixes: $fixes} + (if $proves == null then {} else {proves: $proves} end) + (if $candidate == null then {} else {huntCandidate: $candidate} end)' \
+                "${RUNNER_TEMP}/pc-agent-one.ndjson" \
                 >> "${RUNNER_TEMP}/pc-agent-opened.ndjson"
             done
             # A pull request opened mid-session whose proposal the driver's report does not carry (a
@@ -4273,6 +4279,9 @@ jobs:
                  # THE APPROVALS OF ITS HOTFIXES (v110, #3689): its own pull requests that asked a
                  # person and that this session approved, held by the driver; the plane lifts the hold.
                  approves: ($a.approves // []),
+                 # THE HUNT (v114, #3822): what a hunt session read with and the outcome of every
+                 # candidate, held by the driver; the plane says each on the session.
+                 hunt: ($a.hunt // null),
                  timedOut: ($a.timedOut // false),
                  pullRequests: $opened, pushes: $pushed}}' \
               > "${RUNNER_TEMP}/pc-agent-report.json"
