@@ -35,7 +35,7 @@
 # The stamp below is how the Control Center knows whether this repository is running a
 # current copy. It is compared as a NUMBER, never as a diff, so your own edits to this
 # file — a bigger `runner:`, a different `heap_mb` — are yours and are left alone.
-# predictable-workflow-version: 115
+# predictable-workflow-version: 116
 name: Predictable Code
 # EACH RUN NAMES ITS TARGET (v94, #2917), so the Control Center finds the run a dispatch started
 # among several started together — a crew's agents dispatch side by side (`RUN_TITLE_PREFIX`).
@@ -4228,6 +4228,11 @@ jobs:
                 # Only onto one of the agent's own pull requests (v107, #3535), never a person's.
                 case "${PC_BRANCH}" in predictable/agent/*) PC_MAY_PUSH=yes ;; esac
                 ;;
+              [0-9]*-issue-spec-*)
+                # A CAPABILITY'S CONTINUED RUN (v116) goes on with the pull request its earlier run
+                # proposed: onto the agent's own branch, never a person's or the default branch.
+                case "${PC_BRANCH}" in predictable/agent/*) PC_MAY_PUSH=yes ;; esac
+                ;;
             esac
             if [ "${PUSHES:-0}" -gt 0 ] && [ "$PC_MAY_PUSH" != yes ]; then
               echo "a push to ${PC_BRANCH}: a run pushes only to the pull request it was opened for" >> "${RUNNER_TEMP}/pc-agent-notes.txt"
@@ -4282,6 +4287,9 @@ jobs:
                  # THE HUNT (v114, #3822): what a hunt session read with and the outcome of every
                  # candidate, held by the driver; the plane says each on the session.
                  hunt: ($a.hunt // null),
+                 # THE STANDING OF A CAPABILITY (v116): the spec-check of the driver at the commit
+                 # it proposed or pushed; the plane marks the pull request ready only on `met`.
+                 capability: ($a.capability // null),
                  timedOut: ($a.timedOut // false),
                  pullRequests: $opened, pushes: $pushed}}' \
               > "${RUNNER_TEMP}/pc-agent-report.json"
